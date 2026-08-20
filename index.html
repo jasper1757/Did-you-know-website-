@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Did You Know? A collection of surprising facts from around the world.">
+    <title>Did You Know? | Curious facts, one click away</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+        :root { --ink: #18231f; --muted: #63706a; --paper: #f6f3ec; --card: #fffdf8; --mint: #b9ead5; --coral: #ff765f; --line: rgba(24, 35, 31, 0.14); --shadow: 0 24px 60px rgba(48, 58, 51, 0.13); }
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; color: var(--ink); background: var(--paper); font-family: 'Manrope', sans-serif; overflow-x: hidden; }
+        body::before, body::after { content: ''; position: fixed; z-index: -1; border-radius: 50%; }
+        body::before { width: 48rem; height: 48rem; top: -22rem; right: -12rem; background: var(--mint); opacity: .72; }
+        body::after { width: 18rem; height: 18rem; bottom: -9rem; left: -5rem; background: #f8c9a4; opacity: .62; }
+        .site-shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 28px 0 42px; }
+        .topbar, .eyebrow, .fact-meta, .fact-count, .button-arrow { font-family: 'DM Mono', monospace; }
+        .topbar { display: flex; justify-content: space-between; align-items: center; padding-bottom: 28px; border-bottom: 1px solid var(--line); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: 500; }
+        .brand-mark { width: 12px; height: 12px; border-radius: 50%; background: var(--coral); box-shadow: 5px -4px 0 var(--ink); }
+        .fact-count { color: var(--muted); }
+        main { display: grid; grid-template-columns: .88fr 1.12fr; gap: clamp(40px, 8vw, 112px); align-items: center; padding: clamp(70px, 12vh, 132px) 5% 80px; }
+        .intro { animation: rise-in 700ms ease both; }
+        .eyebrow { display: flex; align-items: center; gap: 12px; color: var(--coral); font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; }
+        .eyebrow::before { content: ''; width: 34px; height: 2px; background: var(--coral); }
+        h1 { max-width: 520px; margin: 22px 0 24px; font-size: clamp(3.7rem, 7vw, 6.8rem); line-height: .91; letter-spacing: -.075em; }
+        h1 em { color: var(--coral); font-style: normal; }
+        .intro p { max-width: 390px; margin: 0; color: var(--muted); font-size: 1.04rem; line-height: 1.75; }
+        .fact-card { position: relative; padding: clamp(30px, 5vw, 58px); background: var(--card); border: 1px solid rgba(24, 35, 31, .09); border-radius: 3px; box-shadow: var(--shadow); animation: rise-in 700ms 120ms ease both; }
+        .fact-card::before { content: '“'; position: absolute; top: 18px; left: 24px; color: var(--mint); font-family: Georgia, serif; font-size: 6rem; line-height: 1; }
+        .fact-meta { display: flex; justify-content: space-between; align-items: center; gap: 16px; color: var(--coral); font-size: .72rem; letter-spacing: .09em; text-transform: uppercase; }
+        .category { padding: 7px 10px; border: 1px solid rgba(255, 118, 95, .4); border-radius: 2px; }
+        .fact-number { color: var(--muted); }
+        #fact-text { position: relative; min-height: 190px; margin: 48px 0 44px; font-size: clamp(1.65rem, 3vw, 2.65rem); line-height: 1.2; letter-spacing: -.045em; }
+        .new-fact { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0 0 14px; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--ink); cursor: pointer; font: 700 1rem 'Manrope', sans-serif; text-align: left; transition: color 180ms ease, border-color 180ms ease; }
+        .new-fact:hover { color: var(--coral); border-color: var(--coral); }
+        .new-fact:focus-visible { outline: 3px solid var(--coral); outline-offset: 6px; }
+        .button-arrow { font-size: 1.45rem; transition: transform 180ms ease; }
+        .new-fact:hover .button-arrow { transform: translateX(6px); }
+        footer { display: flex; justify-content: space-between; gap: 20px; padding: 0 5%; color: var(--muted); font-size: .78rem; }
+        footer span:last-child { font-family: 'DM Mono', monospace; }
+        .fact-change { animation: fact-change 420ms ease both; }
+        @keyframes rise-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fact-change { 0% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 720px) {
+            .site-shell { width: min(100% - 28px, 560px); padding-top: 18px; }
+            .topbar { padding-bottom: 20px; }
+            main { display: block; padding: 64px 0 58px; }
+            h1 { margin-top: 18px; font-size: clamp(3.8rem, 18vw, 6rem); }
+            .intro p { margin-bottom: 48px; }
+            .fact-card { padding: 28px 24px 24px; }
+            #fact-text { min-height: 220px; margin: 42px 0 38px; font-size: 1.75rem; }
+            footer { padding: 0; font-size: .7rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="site-shell">
+        <header class="topbar">
+            <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>Curiosity club</span></div>
+            <div class="fact-count" id="fact-count">10 facts to discover</div>
+        </header>
+        <main>
+            <section class="intro" aria-labelledby="page-title">
+                <div class="eyebrow">A little wonder</div>
+                <h1 id="page-title">Did you <em>know?</em></h1>
+                <p>A tiny collection of surprising things, gathered to make your next minute a little more interesting.</p>
+            </section>
+            <section class="fact-card" aria-live="polite">
+                <div class="fact-meta"><span class="category" id="fact-category">Space</span><span class="fact-number" id="fact-number">01 / 10</span></div>
+                <p id="fact-text">A day on Venus is longer than a year on Venus. It takes the planet 243 Earth days to rotate once, but only 225 Earth days to orbit the Sun.</p>
+                <button class="new-fact" id="new-fact" type="button"><span>Show me another fact</span><span class="button-arrow" aria-hidden="true">-&gt;</span></button>
+            </section>
+        </main>
+        <footer><span>Keep asking questions.</span><span>Made for curious minds</span></footer>
+    </div>
+    <script>
+        const facts = [
+            { category: 'Space', text: 'A day on Venus is longer than a year on Venus. It takes the planet 243 Earth days to rotate once, but only 225 Earth days to orbit the Sun.' },
+            { category: 'Animals', text: 'Octopuses have three hearts. Two pump blood to the gills, while the third sends it to the rest of the body.' },
+            { category: 'Science', text: 'Honey never spoils. Archaeologists have found edible honey in ancient Egyptian tombs that is more than 3,000 years old.' },
+            { category: 'Technology', text: 'The first computer mouse was made of wood. Douglas Engelbart built the prototype in 1964, and it had two wheels.' },
+            { category: 'Human body', text: 'Your bones are surprisingly strong. Ounce for ounce, bone is stronger than steel, even though it is much lighter.' },
+            { category: 'Space', text: 'Neutron stars are incredibly dense. A teaspoon of their material would weigh about a billion tons on Earth.' },
+            { category: 'Animals', text: 'Cows have best friends and can become stressed when they are separated from them.' },
+            { category: 'Science', text: 'Water can boil and freeze at the same time. This rare state is called the triple point, where solid, liquid, and gas coexist.' },
+            { category: 'Technology', text: 'The word "robot" comes from the Czech word "robota," meaning forced labor or drudgery.' },
+            { category: 'Human body', text: 'The average human heart beats around 100,000 times every day, pumping blood through nearly 60,000 miles of blood vessels.' }
+        ];
+        const factText = document.getElementById('fact-text');
+        const factCategory = document.getElementById('fact-category');
+        const factNumber = document.getElementById('fact-number');
+        const newFactButton = document.getElementById('new-fact');
+        let currentIndex = 0;
+        function showRandomFact() {
+            let nextIndex = currentIndex;
+            while (facts.length > 1 && nextIndex === currentIndex) nextIndex = Math.floor(Math.random() * facts.length);
+            currentIndex = nextIndex;
+            const fact = facts[currentIndex];
+            factText.classList.remove('fact-change');
+            void factText.offsetWidth;
+            factText.textContent = fact.text;
+            factText.classList.add('fact-change');
+            factCategory.textContent = fact.category;
+            factNumber.textContent = String(currentIndex + 1).padStart(2, '0') + ' / ' + facts.length;
+        }
+        newFactButton.addEventListener('click', showRandomFact);
+    </script>
+</body>
+</html>
